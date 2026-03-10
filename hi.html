@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Group Idea Board</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right,#e6ecf5,#f8fbff);
+    margin:0;
+}
+
+/* Header */
+
+header{
+    background:#2f66b3;
+    color:white;
+    text-align:center;
+    padding:20px;
+    font-size:24px;
+}
+
+header span{
+    font-size:28px;
+}
+
+/* Main container */
+
+.container{
+    width:600px;
+    margin:60px auto;
+    background:white;
+    border-radius:8px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Board title */
+
+.board-title{
+    background:#2f66b3;
+    color:white;
+    text-align:center;
+    padding:12px;
+    font-size:18px;
+}
+
+/* Controls */
+
+.controls{
+    padding:15px;
+}
+
+select, input{
+    padding:8px;
+    margin-right:5px;
+    border:1px solid #ccc;
+    border-radius:4px;
+}
+
+/* Buttons */
+
+button{
+    padding:8px 14px;
+    border:none;
+    border-radius:4px;
+    cursor:pointer;
+}
+
+.addBtn{
+    background:#2f66b3;
+    color:white;
+}
+
+.clearBtn{
+    background:#888;
+    color:white;
+}
+
+/* Idea list */
+
+ul{
+    padding-left:40px;
+}
+
+li{
+    margin:8px 0;
+}
+
+/* Counter */
+
+.counter{
+    padding:10px 15px;
+    font-weight:bold;
+}
+
+/* Footer */
+
+footer{
+    text-align:center;
+    padding:15px;
+    background:#333;
+    color:white;
+    margin-top:40px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Header -->
+<header>
+<span>💡</span> Group Idea Board
+</header>
+
+<div class="container">
+
+<div class="board-title">
+Share Your Ideas
+</div>
+
+<div class="controls">
+
+<select id="name">
+<option>Select your name...</option>
+<option>Nimal</option>
+<option>Sara</option>
+<option>Alex</option>
+<option>Kamal</option>
+</select>
+
+<input type="text" id="idea" placeholder="Enter your idea here...">
+
+<button class="addBtn" onclick="addIdea()">Add Idea</button>
+
+<button class="clearBtn" onclick="clearInput()">Clear</button>
+
+</div>
+
+<ul id="ideaList">
+<li>Build a study planner – <i>suggested by Nimal</i></li>
+<li>Start a podcast – <i>suggested by Sara</i></li>
+<li>Organize a coding workshop – <i>suggested by Alex</i></li>
+</ul>
+
+<div class="counter">
+Total Ideas: <span id="count">3</span>
+</div>
+
+</div>
+
+<!-- Footer -->
+<footer>
+© 2026 Group Idea Board Project
+</footer>
+
+<script>
+
+let count = 3;
+
+function addIdea(){
+
+let idea = document.getElementById("idea").value;
+let name = document.getElementById("name").value;
+
+if(idea === "" || name === "Select your name..."){
+alert("Please enter an idea and select your name.");
+return;
+}
+
+let list = document.getElementById("ideaList");
+
+let item = document.createElement("li");
+
+item.innerHTML = idea + " – <i>suggested by " + name + "</i>";
+
+list.appendChild(item);
+
+count++;
+document.getElementById("count").innerText = count;
+
+document.getElementById("idea").value = "";
+
+}
+
+function clearInput(){
+document.getElementById("idea").value = "";
+}
+
+</script>
+
+</body>
+</html>
